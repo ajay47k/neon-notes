@@ -1,0 +1,253 @@
+@import "tailwindcss";
+@import "tw-animate-css";
+
+@custom-variant dark (&:is(.dark *));
+
+:root {
+  /* Light theme colors for day mode - improved contrast */
+  --background: #ffffff;
+  --foreground: #0f172a;
+  --card: #f8fafc;
+  --card-foreground: #0f172a;
+  --popover: #ffffff;
+  --popover-foreground: #0f172a;
+  --primary: #0369a1;
+  --primary-foreground: #ffffff;
+  --secondary: #e2e8f0;
+  --secondary-foreground: #0f172a;
+  --muted: #f1f5f9;
+  --muted-foreground: #475569;
+  --accent: #e2e8f0;
+  --accent-foreground: #0f172a;
+  --destructive: #dc2626;
+  --destructive-foreground: #ffffff;
+  --border: #cbd5e1;
+  --input: #ffffff;
+  --ring: rgba(3, 105, 161, 0.3);
+  --chart-1: #0369a1;
+  --chart-2: #dc2626;
+  --chart-3: #ea580c;
+  --chart-4: #d97706;
+  --chart-5: #475569;
+  --radius: 0.5rem;
+  --sidebar: #f8fafc;
+  --sidebar-foreground: #0f172a;
+  --sidebar-primary: #0369a1;
+  --sidebar-primary-foreground: #ffffff;
+  --sidebar-accent: #e2e8f0;
+  --sidebar-accent-foreground: #0f172a;
+  --sidebar-border: #cbd5e1;
+  --sidebar-ring: rgba(3, 105, 161, 0.3);
+
+  /* Added high contrast colors for light mode */
+  --neon-cyan-light: #0369a1;
+  --neon-pink-light: #be185d;
+  --neon-cyan-accent-light: #0284c7;
+}
+
+.dark {
+  /* Dark cyberpunk theme colors for night mode */
+  --background: #1c1c1e;
+  --foreground: #f9fafb;
+  --card: #2a2a2e;
+  --card-foreground: #f9fafb;
+  --popover: #2a2a2e;
+  --popover-foreground: #f9fafb;
+  --primary: #0891b2;
+  --primary-foreground: #ffffff;
+  --secondary: #ff007f;
+  --secondary-foreground: #ffffff;
+  --muted: #4b5563;
+  --muted-foreground: #f9fafb;
+  --accent: #ff007f;
+  --accent-foreground: #ffffff;
+  --destructive: #ea580c;
+  --destructive-foreground: #ffffff;
+  --border: #4b5563;
+  --input: #2a2a2e;
+  --ring: rgba(8, 145, 178, 0.5);
+  --chart-1: #0891b2;
+  --chart-2: #ff007f;
+  --chart-3: #ea580c;
+  --chart-4: #d97706;
+  --chart-5: #4b5563;
+  --sidebar: #2a2a2e;
+  --sidebar-foreground: #f9fafb;
+  --sidebar-primary: #0891b2;
+  --sidebar-primary-foreground: #ffffff;
+  --sidebar-accent: #ff007f;
+  --sidebar-accent-foreground: #ffffff;
+  --sidebar-border: #4b5563;
+  --sidebar-ring: rgba(8, 145, 178, 0.5);
+
+  /* Added neon colors for dark mode */
+  --neon-cyan-dark: #22d3ee;
+  --neon-pink-dark: #f472b6;
+  --neon-cyan-accent-dark: #06b6d4;
+}
+
+@theme inline {
+  --font-sans: var(--font-geist-sans);
+  --font-mono: var(--font-geist-mono);
+  --color-background: var(--background);
+  --color-foreground: var(--foreground);
+  --color-card: var(--card);
+  --color-card-foreground: var(--card-foreground);
+  --color-popover: var(--popover);
+  --color-popover-foreground: var(--popover-foreground);
+  --color-primary: var(--primary);
+  --color-primary-foreground: var(--primary-foreground);
+  --color-secondary: var(--secondary);
+  --color-secondary-foreground: var(--secondary-foreground);
+  --color-muted: var(--muted);
+  --color-muted-foreground: var(--muted-foreground);
+  --color-accent: var(--accent);
+  --color-accent-foreground: var(--accent-foreground);
+  --color-destructive: var(--destructive);
+  --color-destructive-foreground: var(--destructive-foreground);
+  --color-border: var(--border);
+  --color-input: var(--input);
+  --color-ring: var(--ring);
+  --color-chart-1: var(--chart-1);
+  --color-chart-2: var(--chart-2);
+  --color-chart-3: var(--chart-3);
+  --color-chart-4: var(--chart-4);
+  --color-chart-5: var(--chart-5);
+  --radius-sm: calc(var(--radius) - 4px);
+  --radius-md: calc(var(--radius) - 2px);
+  --radius-lg: var(--radius);
+  --radius-xl: calc(var(--radius) + 4px);
+  --color-sidebar: var(--sidebar);
+  --color-sidebar-foreground: var(--sidebar-foreground);
+  --color-sidebar-primary: var(--sidebar-primary);
+  --color-sidebar-primary-foreground: var(--sidebar-primary-foreground);
+  --color-sidebar-accent: var(--sidebar-accent);
+  --color-sidebar-accent-foreground: var(--sidebar-accent-foreground);
+  --color-sidebar-border: var(--sidebar-border);
+  --color-sidebar-ring: var(--sidebar-ring);
+}
+
+@layer base {
+  * {
+    @apply border-border outline-ring/50;
+  }
+  body {
+    @apply bg-background text-foreground;
+  }
+
+  /* Modern scrollbar styling for webkit browsers */
+  ::-webkit-scrollbar {
+    width: 8px;
+    height: 8px;
+  }
+
+  ::-webkit-scrollbar-track {
+    background: transparent;
+    border-radius: 4px;
+  }
+
+  ::-webkit-scrollbar-thumb {
+    background: rgba(75, 85, 99, 0.6);
+    border-radius: 4px;
+    transition: all 0.2s ease;
+  }
+
+  ::-webkit-scrollbar-thumb:hover {
+    background: rgba(8, 145, 178, 0.8);
+    box-shadow: 0 0 8px rgba(8, 145, 178, 0.3);
+  }
+
+  ::-webkit-scrollbar-corner {
+    background: transparent;
+  }
+
+  /* Firefox scrollbar styling */
+  * {
+    scrollbar-width: thin;
+    scrollbar-color: rgba(75, 85, 99, 0.6) transparent;
+  }
+
+  /* Added neon glow effects for cyberpunk aesthetic */
+  .neon-glow {
+    box-shadow: 0 0 10px rgba(8, 145, 178, 0.3), 0 0 20px rgba(8, 145, 178, 0.2);
+  }
+
+  .neon-glow-pink {
+    box-shadow: 0 0 10px rgba(255, 0, 127, 0.3), 0 0 20px rgba(255, 0, 127, 0.2);
+  }
+
+  /* Updated neon text classes with theme-aware colors and higher contrast */
+  .neon-text {
+    color: var(--neon-cyan-light) !important;
+    text-shadow: 0 0 10px rgba(3, 105, 161, 0.3);
+  }
+
+  .neon-text-pink {
+    color: var(--neon-pink-light) !important;
+    text-shadow: 0 0 10px rgba(190, 24, 93, 0.3);
+  }
+
+  .dark .neon-text {
+    color: var(--neon-cyan-dark) !important;
+    text-shadow: 0 0 10px rgba(34, 211, 238, 0.8), 0 0 5px rgba(34, 211, 238, 0.6);
+  }
+
+  .dark .neon-text-pink {
+    color: var(--neon-pink-dark) !important;
+    text-shadow: 0 0 10px rgba(244, 114, 182, 0.8), 0 0 5px rgba(244, 114, 182, 0.6);
+  }
+
+  /* Added specific overrides for cyan accent colors */
+  .text-cyan-300 {
+    color: var(--neon-cyan-accent-light) !important;
+  }
+
+  .dark .text-cyan-300 {
+    color: var(--neon-cyan-accent-dark) !important;
+  }
+
+  /* Added specific overrides for better PDF tile contrast in both themes */
+  .text-green-600 {
+    color: #059669 !important;
+  }
+
+  .dark .text-green-600 {
+    color: #34d399 !important;
+  }
+
+  /* Added specific high-contrast overrides for PDF tile text */
+  .pdf-tile-text {
+    color: #7c2d12 !important; /* High contrast brown for light mode */
+  }
+
+  .dark .pdf-tile-text {
+    color: #f472b6 !important; /* Bright pink for dark mode */
+  }
+
+  /* Added accessibility support for reduced motion and high contrast */
+  @media (prefers-reduced-motion: reduce) {
+    .neon-text,
+    .neon-text-pink {
+      text-shadow: none;
+    }
+  }
+
+  @media (prefers-contrast: high) {
+    .neon-text {
+      color: #000000 !important;
+      text-shadow: none;
+    }
+    .neon-text-pink {
+      color: #000000 !important;
+      text-shadow: none;
+    }
+    .dark .neon-text {
+      color: #ffffff !important;
+      text-shadow: 0 0 2px #22d3ee;
+    }
+    .dark .neon-text-pink {
+      color: #ffffff !important;
+      text-shadow: 0 0 2px #f472b6;
+    }
+  }
+}
